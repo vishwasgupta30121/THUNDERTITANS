@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THUNDER TITANS SKILLIZEE GROUP</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #0b132b;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Main content container pushes footer down */
+    .main-wrapper {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 1. Rainbow Marquee */
+    .marquee-wrapper {
+      width: 100%;
+      background: #000;
+      overflow: hidden;
+      padding: 10px 0;
+      border-bottom: 2px solid #1c2541;
+    }
+
+    .rainbow-marquee {
+      display: inline-block;
+      white-space: nowrap;
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      padding-left: 100%;
+      animation: scrollMarquee 20s linear infinite, rainbowGrad 3s linear infinite;
+      background: linear-gradient(90deg, red, orange, yellow, green, cyan, blue, violet, red);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    @keyframes rainbowGrad {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* 2. Top Banner / Problem Solver Section */
+    .header-section {
+      text-align: center;
+      padding: 25px 20px;
+      max-width: 800px;
+      width: 100%;
+    }
+
+    .problem-title {
+      font-weight: bold;
+      font-size: 1.6rem;
+      color: #00f0ff;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .problem-desc {
+      font-size: 1.1rem;
+      color: #d1d5db;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .sample-tag {
+      display: inline-block;
+      font-weight: bold;
+      color: #ffcc00;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Brand Header Link */
+    .brand-link-container {
+      margin: 15px 0 20px 0;
+    }
+
+    .brand-link {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #48cae4;
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+
+    .brand-link:hover {
+      color: #90e0ef;
+      text-decoration: underline;
+    }
+
+    /* 3. Main CTA Button & Subscription Pricing Text */
+    .cta-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cta-button {
+      background-color: #0056b3;
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: bold;
+      padding: 16px 32px;
+      border: 2px solid #007bff;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 123, 255, 0.4);
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+    }
+
+    .cta-button:hover {
+      background-color: #003d80;
+      transform: translateY(-2px);
+    }
+
+    .subscription-text {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #00f0ff;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-align: center;
+      background: rgba(28, 37, 65, 0.8);
+      padding: 10px 20px;
+      border-radius: 6px;
+      border: 1px solid #3a506b;
+    }
+
+    /* 4. Options Container */
+    .options-grid {
+      display: none;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 15px;
+      width: 100%;
+      max-width: 600px;
+      margin-top: 25px;
+      padding: 0 15px;
+    }
+
+    .option-btn {
+      background-color: #1c2541;
+      color: #ffffff;
+      border: 2px solid #3a506b;
+      padding: 15px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .option-btn:hover {
+      background-color: #3a506b;
+      border-color: #48cae4;
+      color: #48cae4;
+    }
+
+    /* Form Input Panels */
+    .input-modal {
+      display: none;
+      background: #1c2541;
+      border: 1px solid #3a506b;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      width: 90%;
+      max-width: 450px;
+      text-align: left;
+    }
+
+    .input-modal label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #90e0ef;
+    }
+
+    .input-modal input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #3a506b;
+      background: #0b132b;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 10px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* 5. Generated Bill */
+    .bill-container {
+      display: none;
+      background: #ffffff;
+      color: #000000;
+      width: 90%;
+      max-width: 450px;
+      margin-top: 30px;
+      margin-bottom: 30px;
+      padding: 20px;
+      border-radius: 4px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    .bill-header {
+      text-align: center;
+      border-bottom: 2px dashed #000;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+    }
+
+    .bill-header h2 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .bill-info {
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      font-weight: bold;
+    }
+
+    .bill-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      margin-bottom: 15px;
+    }
+
+    .bill-table th, .bill-table td {
+      border-bottom: 1px dashed #000;
+      padding: 6px 4px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .bill-table th {
+      font-weight: 900;
+    }
+
+    .total-row {
+      font-weight: 900;
+      font-size: 1.05rem;
+      border-top: 2px dashed #000;
+      border-bottom: 2px dashed #000 !important;
+    }
+
+    /* Bill Action Buttons */
+    .bill-controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+      margin-bottom: 15px;
+    }
+
+    .bill-btn {
+      flex: 1;
+      padding: 10px 12px;
+      font-family: Arial, sans-serif;
+      font-size: 0.85rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .btn-add-item {
+      background-color: #28a745;
+      color: #ffffff;
+    }
+
+    .btn-remove-item {
+      background-color: #dc3545;
+      color: #ffffff;
+    }
+
+    .btn-submit-invoice {
+      background-color: #007bff;
+      color: #ffffff;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .bill-footer {
+      border-top: 2px dashed #000;
+      padding-top: 10px;
+      margin-top: 15px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    /* 6. Camera CCTV View Modal */
+    .camera-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 1000;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-camera-btn {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 2.5rem;
+      color: #ff4d4d;
+      cursor: pointer;
+      font-weight: bold;
+      user-select: none;
+      z-index: 1010;
+    }
+
+    .close-camera-btn:hover {
+      color: #ff0000;
+    }
+
+    .glass-window {
+      position: relative;
+      width: 90%;
+      max-width: 650px;
+      height: 380px;
+      border: 8px solid #4a5568;
+      border-radius: 8px;
+      background: radial-gradient(circle, #1a202c 0%, #0f172a 100%);
+      box-shadow: inset 0 0 40px rgba(255, 255, 255, 0.05), 0 0 25px rgba(0, 240, 255, 0.2);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .glass-label {
+      position: absolute;
+      top: 12px;
+      left: 15px;
+      font-family: monospace;
+      color: #00f0ff;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+
+    .door-frame {
+      position: absolute;
+      bottom: 0;
+      width: 130px;
+      height: 220px;
+      border: 4px solid #718096;
+      border-bottom: none;
+      background: rgba(255, 255, 255, 0.03);
+      perspective: 800px;
+    }
+
+    .shop-door {
+      width: 100%;
+      height: 100%;
+      background: rgba(66, 153, 225, 0.25);
+      border: 2px solid rgba(144, 205, 244, 0.5);
+      transform-origin: left;
+      transition: transform 1s ease-in-out;
+    }
+
+    .shop-door.open {
+      transform: rotateY(-110deg);
+    }
+
+    .person-entity {
+      position: absolute;
+      bottom: 20px;
+      font-size: 4.5rem;
+      transition: all 1.8s ease-in-out;
+      transform: scale(0.3);
+      opacity: 0.2;
+    }
+
+    .person-entity.approaching {
+      transform: scale(1.2);
+      opacity: 1;
+    }
+
+    .person-entity.entered {
+      transform: scale(1.5) translateY(-30px);
+      opacity: 0.9;
+    }
+
+    .camera-controls {
+      margin-top: 20px;
+      display: flex;
+      gap: 15px;
+    }
+
+    .door-btn {
+      padding: 12px 24px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      color: #ffffff;
+      transition: transform 0.1s;
+    }
+
+    .door-btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn-open-door {
+      background-color: #28a745;
+    }
+
+    .btn-dont-open {
+      background-color: #dc3545;
+    }
+
+    .cam-status {
+      margin-top: 15px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #48cae4;
+      min-height: 25px;
+      text-align: center;
+    }
+
+    /* 7. Bottom Page Footer Credit */
+    .page-footer {
+      width: 100%;
+      background-color: #070d1f;
+      border-top: 1px solid #1c2541;
+      padding: 20px 10px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #a0aec0;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-wrapper">
+    <!-- Top Rainbow Marquee -->
+    <div class="marquee-wrapper">
+      <div class="rainbow-marquee">
+        WELCOME TO P.T.I.C.I. WHICH IS PAYMENT,TIME,ITEM,CAMERA INFORMATION
+      </div>
+    </div>
+
+    <!-- Header Problem Section -->
+    <div class="header-section">
+      <div class="problem-title">WHAT PROBLEM DOES IT SOLVE?</div>
+      <div class="problem-desc">
+        Many small shopkeepers do not have a proper billing system. This is for them, and we also provide printers at very cheap prices.
+      </div>
+      <div class="sample-tag">(THIS IS A SAMPLE WEBSITE)</div>
+
+      <!-- Official Brand Link -->
+      <div class="brand-link-container">
+        <a href="#" class="brand-link">THUNDER TITANS SKILLIZEE GROUP</a>
+      </div>
+    </div>
+
+    <!-- Main Website Button & Subscription Details -->
+    <div class="cta-container">
+      <button class="cta-button" id="buyBtn">
+        DEMO OF OUR WEBSITE
+      </button>
+      <div class="subscription-text">
+        MONTHLY SUBSCRIPTION-₹199 YEARLY SUBSCRIPTION-₹999 LIFETIME SUBSCRIPTION-₹4999
+      </div>
+    </div>
+
+    <!-- Options Grid -->
+    <div class="options-grid" id="optionsGrid">
+      <button class="option-btn" onclick="openCameraMode()">CAMERA</button>
+    </div>
+
+    <!-- Form Input Panels -->
+    <div class="input-modal" id="inputModal">
+      <div id="modalFormContent"></div>
+    </div>
+
+    <!-- Generated Bill -->
+    <div class="bill-container" id="billContainer">
+      <div class="bill-header">
+        <h2 id="billShopTitle">MY SHOP</h2>
+        <p>Official Invoice</p>
+      </div>
+      <div class="bill-info">
+        <div>TIME: <span id="billTimeVal">Pending</span></div>
+      </div>
+
+      <table class="bill-table">
+        <thead>
+          <tr>
+            <th>S.NO</th>
+            <th>ITEM</th>
+            <th>PAYMENT</th>
+          </tr>
+        </thead>
+        <tbody id="billItemsBody">
+          <tr>
+            <td colspan="3" style="text-align: center; color: #666;">No items recorded yet</td>
+          </tr>
+        </tbody>
+        <tfoot id="billTableFoot">
+          <!-- Dynamic Total Amount Row -->
+        </tfoot>
+      </table>
+
+      <!-- Add / Remove Item Buttons inside Bill -->
+      <div class="bill-controls">
+        <button class="bill-btn btn-add-item" onclick="triggerAddItem()">+ ADD ITEMS</button>
+        <button class="bill-btn btn-remove-item" onclick="triggerRemoveItem()">- REMOVE ITEMS</button>
+      </div>
+
+      <!-- Submit Invoice Button -->
+      <button class="bill-btn btn-submit-invoice" onclick="submitInvoiceToNewWindow()">SUBMIT INVOICE</button>
+
+      <div class="bill-footer">
+        <p id="billFooterText">Thank you for visiting!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Camera Simulation Mode -->
+  <div class="camera-overlay" id="cameraOverlay">
+    <span class="close-camera-btn" onclick="closeCameraMode()">&times;</span>
+
+    <div class="glass-window">
+      <span class="glass-label">[CCTV] SHOP GLASS WINDOW VIEW</span>
+      
+      <div class="door-frame">
+        <div class="shop-door" id="shopDoor"></div>
+      </div>
+      
+      <div class="person-entity" id="personEntity">👤</div>
+    </div>
+
+    <div class="cam-status" id="camStatus">A person is approaching your shop glass...</div>
+
+    <div class="camera-controls">
+      <button class="door-btn btn-open-door" onclick="userChoiceDoor(true)">OPEN DOOR</button>
+      <button class="door-btn btn-dont-open" onclick="userChoiceDoor(false)">DO NOT OPEN DOOR</button>
+    </div>
+  </div>
+
+  <!-- Bottom Page Footer -->
+  <footer class="page-footer">
+    Designed and Developed by Mihit Gupta (Thunder Titans Skillizee Group)
+  </footer>
+
+  <script>
+    let customShopName = "";
+    let timeValRecorded = null;
+    let billItemsList = [];
+
+    let currentTempItem = null;
+
+    const buyBtn = document.getElementById('buyBtn');
+    const optionsGrid = document.getElementById('optionsGrid');
+    const inputModal = document.getElementById('inputModal');
+    const modalFormContent = document.getElementById('modalFormContent');
+    const billContainer = document.getElementById('billContainer');
+
+    function getSystemFormattedTime() {
+      const now = new Date();
+      let hours = now.getHours();
+      const minutes = now.getMinutes().toString().padStart(2, '0');
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12;
+      hours = hours ? hours : 12;
+      return `${hours}:${minutes} ${ampm}`;
+    }
+
+    buyBtn.addEventListener('click', () => {
+      ensureShopName();
+      timeValRecorded = getSystemFormattedTime();
+      optionsGrid.style.display = 'grid';
+      billContainer.style.display = 'block';
+      renderBill();
+    });
+
+    function ensureShopName() {
+      while (!customShopName || customShopName.trim() === "") {
+        customShopName = prompt("Please enter your Shop Name:");
+        if (customShopName === null) {
+          customShopName = "MY SHOP";
+        }
+      }
+    }
+
+    function openPaymentMode() {
+      inputModal.style.display = 'block';
+      modalFormContent.innerHTML = `
+        <label>Enter Payment Amount for "${currentTempItem}" (1 to 100000):</label>
+        <input type="number" id="payInput" min="1" max="100000" placeholder="e.g. 50000" />
+        <button class="submit-btn" onclick="submitPayment()">Submit Payment</button>
+      `;
+    }
+
+    function submitPayment() {
+      const val = parseInt(document.getElementById('payInput').value);
+      if (val >= 1 && val <= 100000) {
+        billItemsList.push({
+          sno: billItemsList.length + 1,
+          name: currentTempItem || ("Item #" + (billItemsList.length + 1)),
+          amount: val
+        });
+        currentTempItem = null;
+        inputModal.style.display = 'none';
+        renderBill();
+      } else {
+        alert('Please enter a valid amount between 1 and 100000.');
+      }
+    }
+
+    function openItemMode() {
+      inputModal.style.display = 'block';
+      modalFormContent.innerHTML = `
+        <label>Enter Item Name:</label>
+        <input type="text" id="itemInput" placeholder="e.g. Thermal Printer" />
+        <button class="submit-btn" onclick="submitItem()">Submit Item</button>
+      `;
+    }
+
+    function submitItem() {
+      const itemVal = document.getElementById('itemInput').value.trim();
+      if (itemVal.length > 0) {
+        currentTempItem = itemVal;
+        inputModal.style.display = 'none';
+        openPaymentMode();
+      } else {
+        alert('Please enter an item name.');
+      }
+    }
+
+    function triggerAddItem() {
+      openItemMode();
+    }
+
+    function triggerRemoveItem() {
+      if (billItemsList.length === 0) {
+        alert("No items available to remove!");
+        return;
+      }
+      
+      const snoToRemove = prompt(`Enter the Serial No (S.NO) of the item to remove (1 to ${billItemsList.length}):`);
+      const index = parseInt(snoToRemove) - 1;
+
+      if (!isNaN(index) && index >= 0 && index < billItemsList.length) {
+        billItemsList.splice(index, 1);
+        billItemsList.forEach((item, i) => {
+          item.sno = i + 1;
+        });
+        renderBill();
+      } else if (snoToRemove !== null) {
+        alert("Invalid Serial Number!");
+      }
+    }
+
+    function renderBill() {
+      document.getElementById('billShopTitle').textContent = customShopName.toUpperCase();
+      document.getElementById('billFooterText').textContent = `Thank you for visiting ${customShopName}!`;
+      document.getElementById('billTimeVal').textContent = timeValRecorded ? timeValRecorded : 'Pending';
+
+      const tbody = document.getElementById('billItemsBody');
+      const tfoot = document.getElementById('billTableFoot');
+
+      if (billItemsList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" style="text-align: center; color: #666;">No items recorded yet</td></tr>`;
+        tfoot.innerHTML = ``;
+      } else {
+        tbody.innerHTML = billItemsList.map(item => `
+          <tr>
+            <td>${item.sno}</td>
+            <td>${item.name}</td>
+            <td>₹${item.amount}</td>
+          </tr>
+        `).join('');
+
+        const totalAmount = billItemsList.reduce((sum, item) => sum + item.amount, 0);
+
+        tfoot.innerHTML = `
+          <tr class="total-row">
+            <td colspan="2">TOTAL AMOUNT:</td>
+            <td>₹${totalAmount}</td>
+          </tr>
+        `;
+      }
+    }
+
+    /* Open Final Invoice in a Separate Window with Print Animation */
+    function submitInvoiceToNewWindow() {
+      if (billItemsList.length === 0) {
+        alert("Please add at least one item before submitting the invoice!");
+        return;
+      }
+
+      const totalAmount = billItemsList.reduce((sum, item) => sum + item.amount, 0);
+      const rowsHTML = billItemsList.map(item => `
+        <tr>
+          <td>${item.sno}</td>
+          <td>${item.name}</td>
+          <td>₹${item.amount}</td>
+        </tr>
+      `).join('');
+
+      const printWindow = window.open('', '_blank', 'width=500,height=700');
+
+      printWindow.document.write(`
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8">
+          <title>Final Invoice - ${customShopName}</title>
+          <style>
+            body {
+              font-family: 'Courier New', Courier, monospace;
+              background-color: #121212;
+              color: #000;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              padding: 20px;
+              margin: 0;
+            }
+            .printer-machine {
+              background: #333;
+              width: 320px;
+              padding: 10px;
+              border-radius: 8px 8px 0 0;
+              box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+              text-align: center;
+              margin-bottom: 0;
+            }
+            .printer-slot {
+              height: 8px;
+              background: #000;
+              border-radius: 4px;
+            }
+            .invoice-card {
+              background: #fff;
+              width: 300px;
+              padding: 20px;
+              box-shadow: 0 0 15px rgba(255,255,255,0.2);
+              border-radius: 0 0 4px 4px;
+              position: relative;
+              overflow: hidden;
+            }
+            .invoice-card.printing-animation {
+              animation: printEffect 3s ease-out forwards;
+            }
+            @keyframes printEffect {
+              0% {
+                max-height: 0px;
+                opacity: 0;
+                transform: translateY(-100%);
+              }
+              100% {
+                max-height: 800px;
+                opacity: 1;
+                transform: translateY(0);
+              }
+            }
+            h2 { text-align: center; margin-bottom: 5px; text-transform: uppercase; }
+            .subtitle { text-align: center; font-size: 0.8rem; margin-bottom: 15px; border-bottom: 2px dashed #000; padding-bottom: 8px; }
+            table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+            th, td { border-bottom: 1px dashed #000; padding: 6px 4px; text-align: left; font-size: 0.85rem; }
+            .total-row { font-weight: bold; border-top: 2px dashed #000; border-bottom: 2px dashed #000; }
+            .actions { margin-top: 20px; display: flex; gap: 10px; width: 300px; }
+            .btn {
+              flex: 1;
+              padding: 12px;
+              font-family: Arial, sans-serif;
+              font-weight: bold;
+              border: none;
+              border-radius: 5px;
+              cursor: pointer;
+              text-transform: uppercase;
+            }
+            .btn-print { background: #28a745; color: #fff; }
+            .btn-close { background: #dc3545; color: #fff; }
+            .footer-msg { text-align: center; margin-top: 15px; font-size: 0.8rem; border-top: 2px dashed #000; padding-top: 8px; }
+            @media print {
+              .printer-machine, .actions { display: none; }
+              body { background: #fff; padding: 0; }
+              .invoice-card { box-shadow: none; animation: none; width: 100%; }
+            }
+          </style>
+        </head>
+        <body>
+
+          <div class="printer-machine">
+            <div class="printer-slot"></div>
+          </div>
+
+          <div class="invoice-card" id="paperInvoice">
+            <h2>${customShopName.toUpperCase()}</h2>
+            <div class="subtitle">Official Invoice<br>TIME: ${timeValRecorded}</div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>S.NO</th>
+                  <th>ITEM</th>
+                  <th>PAYMENT</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHTML}
+              </tbody>
+              <tfoot>
+                <tr class="total-row">
+                  <td colspan="2">TOTAL AMOUNT:</td>
+                  <td>₹${totalAmount}</td>
+                </tr>
+              </tfoot>
+            </table>
+
+            <div class="footer-msg">Thank you for visiting ${customShopName}!</div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-print" onclick="startPrintProcess()">PRINT</button>
+            <button class="btn btn-close" onclick="window.close()">CLOSE</button>
+          </div>
+
+          <script>
+            function startPrintProcess() {
+              const card = document.getElementById('paperInvoice');
+              card.classList.remove('printing-animation');
+              void card.offsetWidth;
+              card.classList.add('printing-animation');
+
+              setTimeout(() => {
+                window.print();
+              }, 2800);
+            }
+          <\/script>
+        </body>
+        </html>
+      `);
+      printWindow.document.close();
+    }
+
+    /* CAMERA SIMULATION MODE */
+    const cameraOverlay = document.getElementById('cameraOverlay');
+    const personEntity = document.getElementById('personEntity');
+    const shopDoor = document.getElementById('shopDoor');
+    const camStatus = document.getElementById('camStatus');
+
+    const regularPeople = ['👨', '👩', '👨‍💼', '👩‍💼', '🧑', '🧕', '🧔'];
+    let isCurrentThief = false;
+    let isWaitingForDecision = false;
+
+    function openCameraMode() {
+      cameraOverlay.style.display = 'flex';
+      spawnPerson();
+    }
+
+    function closeCameraMode() {
+      cameraOverlay.style.display = 'none';
+      resetSimulation();
+    }
+
+    function spawnPerson() {
+      resetSimulation();
+
+      isCurrentThief = (Math.floor(Math.random() * 1000) === 777);
+
+      if (isCurrentThief) {
+        personEntity.textContent = '🥷';
+        camStatus.textContent = '⚠️ WARNING: A THIEF IS APPROACHING YOUR SHOP GLASS!';
+      } else {
+        const p = regularPeople[Math.floor(Math.random() * regularPeople.length)];
+        personEntity.textContent = p;
+        camStatus.textContent = 'A person is coming towards your shop glass...';
+      }
+
+      setTimeout(() => {
+        personEntity.classList.add('approaching');
+        isWaitingForDecision = true;
+      }, 200);
+    }
+
+    function userChoiceDoor(shouldOpen) {
+      if (!isWaitingForDecision) return;
+      isWaitingForDecision = false;
+
+      if (shouldOpen) {
+        camStatus.textContent = 'Shopkeeper is opening the door...';
+        shopDoor.classList.add('open');
+
+        setTimeout(() => {
+          camStatus.textContent = isCurrentThief ? '🚨 THE THIEF ENTERED THE SHOP!' : 'Person entered the shop.';
+          personEntity.classList.remove('approaching');
+          personEntity.classList.add('entered');
+
+          setTimeout(() => {
+            spawnPerson();
+          }, 2200);
+        }, 1000);
+
+      } else {
+        camStatus.textContent = 'Door kept locked. Customer walked away.';
+        personEntity.style.opacity = '0';
+
+        setTimeout(() => {
+          spawnPerson();
+        }, 1200);
+      }
+    }
+
+    function resetSimulation() {
+      shopDoor.classList.remove('open');
+      personEntity.className = 'person-entity';
+      personEntity.style.opacity = '0.2';
+      isWaitingForDecision = false;
+    }
+  </script>
+</body>
+</html>
